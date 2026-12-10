@@ -83,21 +83,128 @@
       padding: 28px 20px 72px;
     }
 
-    .hero-head {
-      margin-bottom: 24px;
+    .hero-cinema {
+      position: relative;
+      height: clamp(240px, 34vw, 380px);
+      overflow: hidden;
+      background: var(--navy);
+      border-bottom: 1px solid var(--border);
     }
-    .hero-head h1 {
-      font-size: clamp(1.75rem, 3.8vw, 2.6rem);
+    .hero-cinema-bg {
+      position: absolute;
+      inset: -12% 0;
+      background: url("assets/hero_busan_window_2026.jpg") center 42% / cover no-repeat;
+      transform: translate3d(0, 0, 0) scale(1.04);
+      will-change: transform;
+    }
+    .hero-cinema-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(13, 30, 48, 0.88) 0%, rgba(13, 30, 48, 0.62) 48%, rgba(13, 30, 48, 0.14) 100%);
+    }
+    .hero-cinema-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-cinema h1 {
+      font-size: clamp(1.75rem, 3.8vw, 2.75rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.18;
-      color: var(--navy);
-      max-width: 24ch;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      color: #FFFFFF;
+      max-width: 20ch;
     }
-    .hero-head p {
-      margin-top: 10px;
-      color: var(--ink-muted);
-      max-width: 58ch;
+    .hero-cinema p {
+      margin-top: 12px;
+      color: #D2E0EE;
+      max-width: 48ch;
+      font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+    }
+
+    .ba-slider {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      aspect-ratio: 668 / 756;
+      max-height: 560px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+      touch-action: pan-y;
+      background: var(--navy);
+    }
+    .ba-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FFFFFF;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid #D9B36C;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .ba-tag {
+      position: absolute;
+      top: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      background: rgba(14, 34, 53, 0.82);
+      color: #FFFFFF;
+      pointer-events: none;
+    }
+    .ba-tag.left { left: 14px; }
+    .ba-tag.right { right: 14px; background: rgba(14, 124, 102, 0.9); }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
     }
 
     .workbench {
@@ -415,11 +522,16 @@
     </div>
   </header>
 
-  <main id="top" class="container">
-    <div class="hero-head">
+  <section class="hero-cinema" id="top" aria-label="부산 경남 샤시마스터 대표 비주얼">
+    <div class="hero-cinema-bg" id="heroParallax"></div>
+    <div class="hero-cinema-scrim"></div>
+    <div class="hero-cinema-inner">
       <h1>우리 집 샤시 교체 비용, 10초 만에 3사 비교해 보세요</h1>
       <p>LX지인 본사정품부터 KCC·영림 실속 사양까지, 부산·경남 아파트 도면 기준으로 예상 비용을 먼저 확인하고 무료 방문실측을 신청할 수 있습니다.</p>
     </div>
+  </section>
+
+  <main class="container">
 
     <section id="calculator" class="workbench" aria-label="샤시 예상견적 계산기">
       <div class="panel">
@@ -522,14 +634,18 @@
     </section>
 
     <section class="section" aria-label="구축 아파트 샤시 교체 전후 비교">
-      <h2>낡은 알루미늄 샤시에서 겨울 우풍 없는 신축급 창호로</h2>
+      <h2>가운데 바를 좌우로 밀어 교체 전후를 직접 비교해 보세요</h2>
       <p class="section-lead">오래된 구축 아파트의 결로와 난방비 누수는 프레임 틈새와 단판 유리에서 시작됩니다. 26mm 로이 복층유리와 정밀 우레탄폼·실리콘 마감만 제대로 해도 겨울 체감 온도가 확 달라집니다.</p>
-      <div class="photo-showcase">
-        <img src="assets/sash_before_after_2026.jpg" alt="구축 아파트 낡은 알루미늄 샤시 교체 전과 화이트 이중창 교체 후 비교" />
-        <div class="photo-caption">
-          <span>교체 전: 낡은 알루미늄 창·결로·우풍 유입</span>
-          <span>교체 후: 슬림 화이트 로이 이중창·깔끔한 몰딩 마감</span>
+      <div class="ba-slider" id="baSlider">
+        <img src="assets/veranda_before.jpg" alt="교체 전 구축 아파트 낡은 알루미늄 샤시" />
+        <div class="ba-after-wrap" id="baAfterWrap">
+          <img src="assets/veranda_after.jpg" alt="교체 후 화이트 슬림 로이 이중창" />
         </div>
+        <div class="ba-divider" id="baDivider"></div>
+        <div class="ba-knob" id="baKnob" aria-hidden="true">↔</div>
+        <span class="ba-tag left">교체 전 · 구축 알루미늄</span>
+        <span class="ba-tag right">교체 후 · 26mm 로이 이중창</span>
+        <input type="range" min="5" max="95" value="50" class="ba-range" id="baRange" aria-label="샤시 교체 전후 비교 슬라이더" />
       </div>
     </section>
 
@@ -655,6 +771,30 @@
       el.addEventListener("change", updateCalc);
     });
     updateCalc();
+
+    // Subtle 2.5D scroll parallax on Gwangan architectural hero (honors reduced motion)
+    const heroBg = document.getElementById("heroParallax");
+    if (heroBg && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("scroll", () => {
+        const y = Math.min(360, window.scrollY);
+        heroBg.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0) scale(${(1.04 + y * 0.00018).toFixed(4)})`;
+      }, { passive: true });
+    }
+
+    // Interactive Before / After drag slider
+    const baRange = document.getElementById("baRange");
+    const baAfterWrap = document.getElementById("baAfterWrap");
+    const baDivider = document.getElementById("baDivider");
+    const baKnob = document.getElementById("baKnob");
+    if (baRange && baAfterWrap && baDivider && baKnob) {
+      const setSplit = (pct) => {
+        baAfterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        baDivider.style.left = `${pct}%`;
+        baKnob.style.left = `${pct}%`;
+      };
+      baRange.addEventListener("input", () => setSplit(baRange.value));
+      setSplit(50);
+    }
 
     const SUPABASE_URL = "https://eltecnleehxeejjvgerd.supabase.co/rest/v1/sashmaster_leads";
     const SUPABASE_KEY = "sb_publishable_WeDzHX9H8VypRG5pBvkljQ_e2UPyL1X";
