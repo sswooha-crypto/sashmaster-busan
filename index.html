@@ -32,6 +32,8 @@
       color: var(--ink);
       font-size: var(--text-body);
       line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -318,11 +320,12 @@
       color: #D2DFEC;
     }
     .price-num {
-      margin-top: 4px;
-      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      margin-top: 6px;
+      font-size: clamp(1.02rem, 1.35vw, 1.22rem);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
+      white-space: nowrap;
       color: #FFFFFF;
     }
     .price-sub {
@@ -438,6 +441,7 @@
     }
     table {
       width: 100%;
+      min-width: 580px;
       border-collapse: collapse;
       font-size: var(--text-sm);
     }
