@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>샤시마스터 | 부산·경남 아파트 샤시 10초 예상견적 & 무료 방문실측</title>
+  <meta name="description" content="부산·경남 아파트 샤시 교체 비용을 10초 만에 비교해 보세요. LX지인 본사정품부터 KCC·영림 실속 비교견적, 짐 있는 집 당일 원데이 시공까지." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #EDF2F6;
+      --ink: #0E2235;
+      --ink-muted: #4C6175;
+      --border: #D7E0E8;
+      --accent: #0E7C66;
+      --accent-hover: #0A6351;
+      --navy: #102A43;
+      --gold: #9A7228;
+      --text-heading: clamp(1.35rem, 2.2vw, 1.65rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .brand span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: color 180ms ease-out;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .hero-head {
+      margin-bottom: 24px;
+    }
+    .hero-head h1 {
+      font-size: clamp(1.75rem, 3.8vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--navy);
+      max-width: 24ch;
+    }
+    .hero-head p {
+      margin-top: 10px;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .panel h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 20px;
+    }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      gap: 1px;
+    }
+    .segmented.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .segmented label {
+      display: block;
+      text-align: center;
+      padding: 12px 10px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background-color 160ms ease-out, color 160ms ease-out;
+    }
+    .segmented input:checked + label {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .segmented label:hover {
+      color: var(--ink);
+    }
+    .segmented input:checked + label:hover {
+      color: #FFFFFF;
+    }
+
+    .estimate-summary {
+      background: var(--navy);
+      color: #F4F7FA;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .estimate-summary h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .estimate-note {
+      font-size: var(--text-sm);
+      color: #B4C5D6;
+      margin-bottom: 18px;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .price-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .price-box.highlight {
+      border-color: rgba(181, 138, 58, 0.7);
+      background: rgba(181, 138, 58, 0.14);
+    }
+    .price-tier {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #D2DFEC;
+    }
+    .price-num {
+      margin-top: 4px;
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .price-sub {
+      margin-top: 2px;
+      font-size: 0.8125rem;
+      color: #B4C5D6;
+    }
+
+    .spec-line {
+      font-size: var(--text-sm);
+      color: #D5E2EE;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+      margin-bottom: 18px;
+    }
+
+    .lead-form {
+      display: grid;
+      gap: 12px;
+    }
+    .lead-form input[type="text"],
+    .lead-form input[type="tel"],
+    .lead-form select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: var(--text-body);
+    }
+    .lead-form input::placeholder { color: #7B8E9F; }
+    .submit-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: var(--text-body);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 180ms ease-out, transform 180ms ease-out;
+    }
+    .submit-btn:hover { background: var(--accent-hover); }
+    .submit-btn:active { transform: translateY(1px); }
+    .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .privacy-note {
+      font-size: 0.8125rem;
+      color: #B4C5D6;
+      line-height: 1.45;
+    }
+
+    .success-box {
+      display: none;
+      background: rgba(14, 124, 102, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      border-radius: 12px;
+      padding: 18px;
+      color: #ECFDF5;
+    }
+    .success-box h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section {
+      margin-top: 48px;
+    }
+    .section h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .section-lead {
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+      max-width: 64ch;
+    }
+
+    .photo-showcase {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .photo-showcase img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .photo-caption {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-subtle);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--navy); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .step-item h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .step-item p {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .workbench { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .price-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .panel, .estimate-summary { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">샤시마스터 <span>부산·경남</span></a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#calculator">10초 예상견적</a>
+        <a href="#compare">LX·KCC·영림 비교</a>
+        <a href="#oneday">짐 있는 집 당일시공</a>
+        <a href="https://blog.naver.com/sashmaster20" target="_blank" rel="noopener">시공 블로그</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <div class="hero-head">
+      <h1>우리 집 샤시 교체 비용, 10초 만에 3사 비교해 보세요</h1>
+      <p>LX지인 본사정품부터 KCC·영림 실속 사양까지, 부산·경남 아파트 도면 기준으로 예상 비용을 먼저 확인하고 무료 방문실측을 신청할 수 있습니다.</p>
+    </div>
+
+    <section id="calculator" class="workbench" aria-label="샤시 예상견적 계산기">
+      <div class="panel">
+        <h2>조건 4가지만 선택하세요</h2>
+
+        <div class="field-group">
+          <span class="field-label">아파트 평형 (시공 범위)</span>
+          <div class="segmented">
+            <input type="radio" name="opt_size" id="sz24" value="24" />
+            <label for="sz24">20평대 (24~27평)</label>
+            <input type="radio" name="opt_size" id="sz32" value="32" checked />
+            <label for="sz32">30평대 (30~34평)</label>
+            <input type="radio" name="opt_size" id="sz42" value="42" />
+            <label for="sz42">40평대 (40~45평)</label>
+            <input type="radio" name="opt_size" id="szPart" value="part" />
+            <label for="szPart">부분 교체 (거실·안방)</label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">발코니 확장 여부</span>
+          <div class="segmented">
+            <input type="radio" name="opt_ext" id="extNo" value="no" checked />
+            <label for="extNo">비확장 (일반 발코니)</label>
+            <input type="radio" name="opt_ext" id="extYes" value="yes" />
+            <label for="extYes">거실 또는 방 확장 있음</label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">희망 브랜드 비교</span>
+          <div class="segmented cols-3">
+            <input type="radio" name="opt_brand" id="brAll" value="all" checked />
+            <label for="brAll">3사 전체 비교</label>
+            <input type="radio" name="opt_brand" id="brLx" value="lx" />
+            <label for="brLx">LX지인 프리미엄</label>
+            <input type="radio" name="opt_brand" id="brKcc" value="kcc" />
+            <label for="brKcc">KCC·영림 실속</label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">현재 거주 상태</span>
+          <div class="segmented">
+            <input type="radio" name="opt_live" id="lvOccupied" value="occupied" checked />
+            <label for="lvOccupied">짐 있는 집 (당일 보양시공)</label>
+            <input type="radio" name="opt_live" id="lvEmpty" value="empty" />
+            <label for="lvEmpty">빈집 / 이사 전 공사</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="estimate-summary">
+        <h2>예상 교체 비용 범위</h2>
+        <p class="estimate-note" id="summaryDesc">30평대 비확장 · 겨울 26mm 로이유리 + 철거·사다리차 포함 참고 범위</p>
+
+        <div class="price-grid">
+          <div class="price-box highlight" id="boxLx">
+            <div class="price-tier">LX지인 (뷰프레임·수퍼세이브)</div>
+            <div class="price-num" id="priceLx">1,250 ~ 1,550만 원</div>
+            <div class="price-sub">프리미엄 슬림 프레임 · 본사 보증</div>
+          </div>
+          <div class="price-box" id="boxKcc">
+            <div class="price-tier">KCC · 영림 (실속 단열형)</div>
+            <div class="price-num" id="priceKcc">880 ~ 1,120만 원</div>
+            <div class="price-sub">가성비 우수 · 동일 로이유리 단열</div>
+          </div>
+        </div>
+
+        <p class="spec-line" id="specSummary">
+          선택 조건: 30평대 · 비확장 · 3사 전체 비교 · 짐 있는 집(당일 시공)
+        </p>
+
+        <form class="lead-form" name="sash-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="quoteForm">
+          <input type="hidden" name="form-name" value="sash-quote" />
+          <input type="hidden" name="subject" value="[샤시마스터 신규 견적신청] %{submissionId}" />
+          <input type="hidden" name="bot-field" />
+          <input type="hidden" name="calc_size" id="hSize" value="30평대 (30~34평)" />
+          <input type="hidden" name="calc_extension" id="hExt" value="비확장" />
+          <input type="hidden" name="calc_brand" id="hBrand" value="3사 전체 비교" />
+          <input type="hidden" name="calc_living" id="hLive" value="짐 있는 집 (당일 보양시공)" />
+          <input type="hidden" name="calc_estimate" id="hEst" value="LX 1,250~1,550만원 / KCC·영림 880~1,120만원" />
+
+          <input type="text" name="apartment" required placeholder="부산·경남 아파트명 (예: 해운대 달맞이 양지텔 / 연산동 대우)" />
+          <input type="tel" name="phone" required placeholder="연락처 (예: 010-1234-5678)" />
+          <select name="contact_pref" aria-label="희망 상담 방식">
+            <option value="문자/카톡 견적 먼저 받기">문자·카톡으로 비교 견적 먼저 받기 (부담 없음)</option>
+            <option value="전화 상담 + 무료 방문실측 예약">전화 상담 후 무료 방문실측 잡기</option>
+          </select>
+
+          <button type="submit" class="submit-btn" id="submitBtn">내 아파트 정확한 3사 비교견적 받기 (무료)</button>
+          <p class="privacy-note">강매나 불필요한 영업 전화 없이, 입력하신 아파트 도면 기준으로 LX·KCC·영림 비교 견적부터 안내해 드립니다.</p>
+        </form>
+
+        <div class="success-box" id="successBox" role="status" aria-live="polite">
+          <h3>무료 비교견적 신청이 정상 접수되었습니다</h3>
+          <p>입력하신 아파트 평면도와 선택 조건을 확인한 뒤, 샤시마스터 담당자가 요청하신 방식(문자 또는 전화)으로 3사 비교 견적을 안내드리겠습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="구축 아파트 샤시 교체 전후 비교">
+      <h2>낡은 알루미늄 샤시에서 겨울 우풍 없는 신축급 창호로</h2>
+      <p class="section-lead">오래된 구축 아파트의 결로와 난방비 누수는 프레임 틈새와 단판 유리에서 시작됩니다. 26mm 로이 복층유리와 정밀 우레탄폼·실리콘 마감만 제대로 해도 겨울 체감 온도가 확 달라집니다.</p>
+      <div class="photo-showcase">
+        <img src="assets/sash_before_after_2026.jpg" alt="구축 아파트 낡은 알루미늄 샤시 교체 전과 화이트 이중창 교체 후 비교" />
+        <div class="photo-caption">
+          <span>교체 전: 낡은 알루미늄 창·결로·우풍 유입</span>
+          <span>교체 후: 슬림 화이트 로이 이중창·깔끔한 몰딩 마감</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section" aria-label="브랜드별 비교">
+      <h2>LX지인 vs KCC vs 영림, 내 집에 맞는 기준</h2>
+      <p class="section-lead">무조건 비싼 브랜드가 정답은 아닙니다. 오래 실거주할 집인지, 예산을 아끼며 단열만 잡을 집인지에 따라 가장 합리적인 조합이 달라집니다.</p>
+      <div class="compare-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>LX지인 (뷰프레임·수퍼세이브)</th>
+              <th>KCC 창호 (뉴프라임)</th>
+              <th>영림 프라임샤시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>추천 집 유형</strong></td>
+              <td>10년 이상 장기 실거주 · 신혼·올수리</td>
+              <td>단열 성능과 예산 균형을 중시하는 실거주</td>
+              <td>임대·매도 전 실속 교체 · 예산 최적화</td>
+            </tr>
+            <tr>
+              <td><strong>핵심 강점</strong></td>
+              <td>얇은 프레임 개방감 · 이지오픈 핸들 · 본사 보증</td>
+              <td>자체 생산 로이유리 · 튼튼한 기밀성·내구성</td>
+              <td>동급 26mm 로이유리 적용 시 합리적인 단가</td>
+            </tr>
+            <tr>
+              <td><strong>32평 참고 예산</strong></td>
+              <td>약 1,250만 ~ 1,550만 원대</td>
+              <td>약 920만 ~ 1,150만 원대</td>
+              <td>약 850만 ~ 1,050만 원대</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="oneday" class="section" aria-label="짐 있는 집 원데이 시공">
+      <h2>짐 있는 집도 도배 걱정 없이 하루 만에 끝납니다</h2>
+      <p class="section-lead">이사 가지 않고 거주 중인 상태에서도 가구 보양부터 철거·시공·마감 청소까지 하루 원데이 공정으로 깔끔하게 마무리합니다.</p>
+      <div class="steps-grid">
+        <div class="step-item">
+          <h3>오전 보양 및 철거</h3>
+          <p>바닥·가구·가전 전체를 이중 보양한 뒤 기존 낡은 창틀을 안전하게 철거합니다.</p>
+        </div>
+        <div class="step-item">
+          <h3>레이저 수평·신규 시공</h3>
+          <p>레이저 레벨로 오차 없이 수평을 맞추고 틈새 없이 우레탄폼을 충진합니다.</p>
+        </div>
+        <div class="step-item">
+          <h3>외부 코킹·몰딩 마감</h3>
+          <p>태풍·빗물 유입을 막는 외부 실리콘 작업과 도배 손상 없는 깔끔한 몰딩으로 마무리합니다.</p>
+        </div>
+        <div class="step-item">
+          <h3>개폐 점검·당일 정리</h3>
+          <p>잠금장치·방충망·개폐 감도를 함께 확인하고 보양재 철거 및 청소 후 인도합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>샤시마스터 · 부산·경남 아파트 창호 비교견적 및 책임시공</span>
+      <span><a href="https://blog.naver.com/sashmaster20" target="_blank" rel="noopener">네이버 시공 블로그 바로가기</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const BASE = {
+      "24":   { label: "20평대 (24~27평)",   lx: [980, 1220],  kcc: [700, 900] },
+      "32":   { label: "30평대 (30~34평)",   lx: [1250, 1550], kcc: [880, 1120] },
+      "42":   { label: "40평대 (40~45평)",   lx: [1580, 1980], kcc: [1150, 1480] },
+      "part": { label: "부분 교체 (거실·안방)", lx: [380, 560],   kcc: [260, 400] },
+    };
+
+    const fmt = (n) => n.toLocaleString("ko-KR");
+
+    function updateCalc() {
+      const sz = document.querySelector('input[name="opt_size"]:checked').value;
+      const ext = document.querySelector('input[name="opt_ext"]:checked').value;
+      const br = document.querySelector('input[name="opt_brand"]:checked').value;
+      const lv = document.querySelector('input[name="opt_live"]:checked').value;
+
+      const base = BASE[sz];
+      const extMult = ext === "yes" ? (sz === "part" ? 1.12 : 1.15) : 1.0;
+      const liveAdd = lv === "occupied" ? 30 : 0;
+
+      const lxMin = Math.round((base.lx[0] * extMult + liveAdd) / 10) * 10;
+      const lxMax = Math.round((base.lx[1] * extMult + liveAdd) / 10) * 10;
+      const kccMin = Math.round((base.kcc[0] * extMult + liveAdd) / 10) * 10;
+      const kccMax = Math.round((base.kcc[1] * extMult + liveAdd) / 10) * 10;
+
+      const lxTxt = `${fmt(lxMin)} ~ ${fmt(lxMax)}만 원`;
+      const kccTxt = `${fmt(kccMin)} ~ ${fmt(kccMax)}만 원`;
+
+      document.getElementById("priceLx").textContent = lxTxt;
+      document.getElementById("priceKcc").textContent = kccTxt;
+
+      const boxLx = document.getElementById("boxLx");
+      const boxKcc = document.getElementById("boxKcc");
+      boxLx.classList.toggle("highlight", br === "all" || br === "lx");
+      boxKcc.classList.toggle("highlight", br === "kcc");
+
+      const extLabel = ext === "yes" ? "발코니 확장 있음" : "비확장";
+      const brLabel = br === "all" ? "3사 전체 비교" : (br === "lx" ? "LX지인 프리미엄" : "KCC·영림 실속");
+      const lvLabel = lv === "occupied" ? "짐 있는 집 (당일 시공)" : "빈집 / 이사 전";
+
+      document.getElementById("summaryDesc").textContent =
+        `${base.label} ${extLabel} · 26mm 로이유리 + 철거·사다리차 포함 참고 범위`;
+      document.getElementById("specSummary").textContent =
+        `선택 조건: ${base.label} · ${extLabel} · ${brLabel} · ${lvLabel}`;
+
+      document.getElementById("hSize").value = base.label;
+      document.getElementById("hExt").value = extLabel;
+      document.getElementById("hBrand").value = brLabel;
+      document.getElementById("hLive").value = lvLabel;
+      document.getElementById("hEst").value = `LX ${lxTxt} / KCC·영림 ${kccTxt}`;
+    }
+
+    document.querySelectorAll('input[type="radio"]').forEach((el) => {
+      el.addEventListener("change", updateCalc);
+    });
+    updateCalc();
+
+    const SUPABASE_URL = "https://eltecnleehxeejjvgerd.supabase.co/rest/v1/sashmaster_leads";
+    const SUPABASE_KEY = "sb_publishable_WeDzHX9H8VypRG5pBvkljQ_e2UPyL1X";
+
+    const form = document.getElementById("quoteForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      if (fd.get("bot-field")) return;
+      const apt = String(fd.get("apartment") || "").trim();
+      const phone = String(fd.get("phone") || "").trim();
+      if (!apt || phone.length < 7) {
+        alert("아파트명과 연락처를 정확히 입력해 주세요.");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "견적 신청 접수 중...";
+
+      const payload = {
+        apartment: apt.slice(0, 120),
+        phone: phone.slice(0, 30),
+        contact_pref: String(fd.get("contact_pref") || "문자/카톡 먼저").slice(0, 80),
+        calc_size: String(fd.get("calc_size") || "").slice(0, 60),
+        calc_extension: String(fd.get("calc_extension") || "").slice(0, 60),
+        calc_brand: String(fd.get("calc_brand") || "").slice(0, 60),
+        calc_living: String(fd.get("calc_living") || "").slice(0, 60),
+        calc_estimate: String(fd.get("calc_estimate") || "").slice(0, 120),
+        source_ref: new URLSearchParams(location.search).get("src") || "naver_blog_sashmaster20",
+      };
+
+      try {
+        const res = await fetch(SUPABASE_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY,
+            "Prefer": "return=minimal",
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        form.style.display = "none";
+        document.getElementById("successBox").style.display = "block";
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "내 아파트 정확한 3사 비교견적 받기 (무료)";
+        alert("접수 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      }
+    });
+  </script>
+</body>
+</html>
