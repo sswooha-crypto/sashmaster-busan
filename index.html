@@ -589,8 +589,8 @@
       </div>
 
       <div class="estimate-summary">
-        <h2>예상 교체 비용 범위</h2>
-        <p class="estimate-note" id="summaryDesc">30평대 비확장 · 겨울 26mm 로이유리 + 철거·사다리차 포함 참고 범위</p>
+        <h2>예상 교체 비용 (보수적 참고 범위)</h2>
+        <p class="estimate-note" id="summaryDesc">30평대 비확장 · 26mm 로이유리 + 철거·사다리차 포함 넉넉한 기준 (현장 실측 시 더 낮아질 수 있음)</p>
 
         <div class="price-grid">
           <div class="price-box highlight" id="boxLx">
@@ -607,6 +607,9 @@
 
         <p class="spec-line" id="specSummary">
           선택 조건: 30평대 · 비확장 · 3사 전체 비교 · 짐 있는 집(당일 시공)
+        </p>
+        <p class="privacy-note" style="margin-top:-10px; margin-bottom:14px; color:#FDE68A;">
+          ※ 추가금 부담을 줄이기 위해 넉넉하게 잡은 참고 범위입니다. 창 개수·도면에 따라 실제 실측 견적은 더 낮아질 수 있으며, 터닝도어·시스템루버·고가 사다리차 옵션은 현장 확인 후 안내됩니다.
         </p>
 
         <form class="lead-form" name="sash-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="quoteForm">
@@ -721,10 +724,10 @@
 
   <script>
     const BASE = {
-      "24":   { label: "20평대 (24~27평)",   lx: [980, 1220],  kcc: [700, 900] },
-      "32":   { label: "30평대 (30~34평)",   lx: [1250, 1550], kcc: [880, 1120] },
-      "42":   { label: "40평대 (40~45평)",   lx: [1580, 1980], kcc: [1150, 1480] },
-      "part": { label: "부분 교체 (거실·안방)", lx: [380, 560],   kcc: [260, 400] },
+      "24":   { label: "20평대 (24~27평)",   lx: [1080, 1380], kcc: [780, 1020] },
+      "32":   { label: "30평대 (30~34평)",   lx: [1350, 1680], kcc: [960, 1250] },
+      "42":   { label: "40평대 (40~45평)",   lx: [1720, 2180], kcc: [1250, 1620] },
+      "part": { label: "부분 교체 (거실·안방)", lx: [450, 680],   kcc: [320, 490] },
     };
 
     const fmt = (n) => n.toLocaleString("ko-KR");
@@ -760,7 +763,7 @@
       const lvLabel = lv === "occupied" ? "짐 있는 집 (당일 시공)" : "빈집 / 이사 전";
 
       document.getElementById("summaryDesc").textContent =
-        `${base.label} ${extLabel} · 26mm 로이유리 + 철거·사다리차 포함 참고 범위`;
+        `${base.label} ${extLabel} · 26mm 로이유리 + 철거·사다리차 넉넉한 기준 (실측 시 더 낮아질 수 있음)`;
       document.getElementById("specSummary").textContent =
         `선택 조건: ${base.label} · ${extLabel} · ${brLabel} · ${lvLabel}`;
 
