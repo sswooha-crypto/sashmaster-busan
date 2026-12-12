@@ -305,14 +305,90 @@
       margin-bottom: 18px;
     }
     .price-box {
+      position: relative;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
       padding: 14px;
+      cursor: pointer;
+      transition: border-color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
+    }
+    .price-box:hover {
+      border-color: rgba(255, 255, 255, 0.42);
     }
     .price-box.highlight {
-      border-color: rgba(181, 138, 58, 0.7);
-      background: rgba(181, 138, 58, 0.14);
+      border-color: rgba(217, 173, 91, 0.95);
+      background: rgba(181, 138, 58, 0.22);
+      box-shadow: 0 0 0 1px rgba(217, 173, 91, 0.45);
+    }
+    .price-badge {
+      display: none;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(217, 173, 91, 0.95);
+      color: #162436;
+      font-size: 0.7rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .price-box.highlight .price-badge {
+      display: inline-block;
+    }
+    .brand-pick-wrap {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .brand-pick-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #FDE68A;
+    }
+    .brand-pick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .brand-pick-grid { grid-template-columns: 1fr; }
+    }
+    .brand-pick-grid input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .brand-pick-grid label {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #D2DFEC;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 160ms ease-out;
+    }
+    .brand-pick-grid label small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #9FB4C9;
+    }
+    .brand-pick-grid label:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+    }
+    .brand-pick-grid input:checked + label {
+      border-color: #D9AD5B;
+      background: rgba(181, 138, 58, 0.28);
+      color: #FFFFFF;
+    }
+    .brand-pick-grid input:checked + label small {
+      color: #FDE68A;
     }
     .price-tier {
       font-size: var(--text-sm);
@@ -530,8 +606,8 @@
     <div class="hero-cinema-bg" id="heroParallax"></div>
     <div class="hero-cinema-scrim"></div>
     <div class="hero-cinema-inner">
-      <h1>우리 집 샤시 교체 비용, 10초 만에 3사 비교해 보세요</h1>
-      <p>LX지인 본사정품부터 KCC·영림 실속 사양까지, 부산·경남 아파트 도면 기준으로 예상 비용을 먼저 확인하고 무료 방문실측을 신청할 수 있습니다.</p>
+      <h1>우리 집 샤시 교체 비용, 10초 만에 브랜드별 비교해 보세요</h1>
+      <p>LX지인 본사정품부터 KCC·현대L&amp;C·영림 등 실속 사양까지, 부산·경남 아파트 기준으로 예상 비용을 먼저 확인한 뒤 희망 브랜드 전담팀 무료 실측을 신청해 보세요.</p>
     </div>
   </section>
 
@@ -539,7 +615,7 @@
 
     <section id="calculator" class="workbench" aria-label="샤시 예상견적 계산기">
       <div class="panel">
-        <h2>조건 4가지만 선택하세요</h2>
+        <h2>조건 3가지로 예상 비용을 먼저 확인하세요</h2>
 
         <div class="field-group">
           <span class="field-label">아파트 평형 (시공 범위)</span>
@@ -566,18 +642,6 @@
         </div>
 
         <div class="field-group">
-          <span class="field-label">희망 브랜드 비교</span>
-          <div class="segmented cols-3">
-            <input type="radio" name="opt_brand" id="brAll" value="all" checked />
-            <label for="brAll">3사 전체 비교</label>
-            <input type="radio" name="opt_brand" id="brLx" value="lx" />
-            <label for="brLx">LX지인 프리미엄</label>
-            <input type="radio" name="opt_brand" id="brKcc" value="kcc" />
-            <label for="brKcc">KCC·영림 실속</label>
-          </div>
-        </div>
-
-        <div class="field-group">
           <span class="field-label">현재 거주 상태</span>
           <div class="segmented">
             <input type="radio" name="opt_live" id="lvOccupied" value="occupied" checked />
@@ -589,27 +653,27 @@
       </div>
 
       <div class="estimate-summary">
-        <h2>예상 교체 비용 (보수적 참고 범위)</h2>
-        <p class="estimate-note" id="summaryDesc">30평대 비확장 · 26mm 로이유리 + 철거·사다리차 포함 넉넉한 기준 (현장 실측 시 더 낮아질 수 있음)</p>
+        <h2>예상 교체 비용 (2025~2026 참고 범위)</h2>
+        <p class="estimate-note" id="summaryDesc">30평대 비확장 · 26mm 로이유리 + 철거·사다리차 포함 여유 기준</p>
 
         <div class="price-grid">
-          <div class="price-box highlight" id="boxLx">
-            <div class="price-tier">LX지인 (뷰프레임·수퍼세이브)</div>
-            <div class="price-num" id="priceLx">1,250 ~ 1,550만 원</div>
-            <div class="price-sub">프리미엄 슬림 프레임 · 본사 보증</div>
+          <div class="price-box" id="boxLx" role="button" tabindex="0" aria-label="LX지인 프리미엄 선택">
+            <div class="price-tier">LX지인 (뷰프레임·수퍼세이브)<span class="price-badge">선택됨</span></div>
+            <div class="price-num" id="priceLx">1,380 ~ 1,710만 원</div>
+            <div class="price-sub">슬림 프레임 · 본사 보증</div>
           </div>
-          <div class="price-box" id="boxKcc">
-            <div class="price-tier">KCC · 영림 (실속 단열형)</div>
-            <div class="price-num" id="priceKcc">880 ~ 1,120만 원</div>
-            <div class="price-sub">가성비 우수 · 동일 로이유리 단열</div>
+          <div class="price-box" id="boxKcc" role="button" tabindex="0" aria-label="KCC 현대L&C 영림 선택">
+            <div class="price-tier">KCC · 현대L&amp;C · 영림<span class="price-badge">선택됨</span></div>
+            <div class="price-num" id="priceKcc">980 ~ 1,350만 원</div>
+            <div class="price-sub">KCC 뉴프라임 · 휴그린 · 영림</div>
           </div>
         </div>
 
         <p class="spec-line" id="specSummary">
-          선택 조건: 30평대 · 비확장 · 3사 전체 비교 · 짐 있는 집(당일 시공)
+          선택 조건: 30평대 (30~34평) · 비확장 · 짐 있는 집 (당일 시공) · 희망 브랜드 미선택
         </p>
         <p class="privacy-note" style="margin-top:-10px; margin-bottom:14px; color:#FDE68A;">
-          ※ 추가금 부담을 줄이기 위해 넉넉하게 잡은 참고 범위입니다. 창 개수·도면에 따라 실제 실측 견적은 더 낮아질 수 있으며, 터닝도어·시스템루버·고가 사다리차 옵션은 현장 확인 후 안내됩니다.
+          ※ 추가금 부담을 줄이기 위해 철거·기본 사다리차·부자재 여유를 포함해 보수적으로 잡은 참고 범위입니다. 실제 방문 실측 시 도면·창호 개소와 진행 중인 본사·직영 행사 혜택이 적용되어 안내 범위보다 합리적으로 확정될 수 있습니다.
         </p>
 
         <form class="lead-form" name="sash-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="quoteForm">
@@ -618,24 +682,38 @@
           <input type="hidden" name="bot-field" />
           <input type="hidden" name="calc_size" id="hSize" value="30평대 (30~34평)" />
           <input type="hidden" name="calc_extension" id="hExt" value="비확장" />
-          <input type="hidden" name="calc_brand" id="hBrand" value="3사 전체 비교" />
+          <input type="hidden" name="calc_brand" id="hBrand" value="" />
           <input type="hidden" name="calc_living" id="hLive" value="짐 있는 집 (당일 보양시공)" />
-          <input type="hidden" name="calc_estimate" id="hEst" value="LX 1,250~1,550만원 / KCC·영림 880~1,120만원" />
+          <input type="hidden" name="calc_estimate" id="hEst" value="" />
+
+          <div class="brand-pick-wrap" id="brandSelector">
+            <span class="brand-pick-title">무료 실측·정밀 견적 받으실 브랜드 계열 선택 (1가지 필수)</span>
+            <div class="brand-pick-grid">
+              <div>
+                <input type="radio" name="opt_brand" id="brLx" value="lx" required />
+                <label for="brLx">LX지인 프리미엄<small id="subBrLx">뷰프레임 · 수퍼세이브</small></label>
+              </div>
+              <div>
+                <input type="radio" name="opt_brand" id="brKcc" value="kcc" required />
+                <label for="brKcc">KCC · 현대L&amp;C · 영림<small id="subBrKcc">실속 ~ 1군 맞춤 비교</small></label>
+              </div>
+            </div>
+          </div>
 
           <input type="text" name="apartment" required placeholder="부산·경남 아파트명 (예: 해운대 달맞이 양지텔 / 연산동 대우)" />
           <input type="tel" name="phone" required placeholder="연락처 (예: 010-1234-5678)" />
           <select name="contact_pref" aria-label="희망 상담 방식">
-            <option value="문자/카톡 견적 먼저 받기">문자·카톡으로 비교 견적 먼저 받기 (부담 없음)</option>
+            <option value="문자/카톡 견적 먼저 받기">문자·카톡으로 견적 먼저 받기 (부담 없음)</option>
             <option value="전화 상담 + 무료 방문실측 예약">전화 상담 후 무료 방문실측 잡기</option>
           </select>
 
-          <button type="submit" class="submit-btn" id="submitBtn">내 아파트 정확한 3사 비교견적 받기 (무료)</button>
-          <p class="privacy-note">1차로 아파트 평면도와 선택 조건을 확인해 드린 뒤, 조건에 맞는 부산·경남 20년 경력 전담 창호 전문 시공팀을 배정해 무료 방문실측과 투명 비교견적을 안내합니다.</p>
+          <button type="submit" class="submit-btn" id="submitBtn">위에서 브랜드를 선택하고 무료 실측 신청하기</button>
+          <p class="privacy-note">1차로 아파트 평면도와 선택 조건을 확인해 드린 뒤, 선택하신 브랜드 전담 부산·경남 20년 경력 창호 전문 시공팀을 배정해 무료 방문실측과 행사 적용 정밀 견적을 안내합니다.</p>
         </form>
 
         <div class="success-box" id="successBox" role="status" aria-live="polite">
-          <h3>무료 비교견적 신청이 정상 접수되었습니다</h3>
-          <p>샤시마스터 1차 담당자가 아파트 도면과 선택 조건을 먼저 확인한 뒤, 부산·경남 20년 경력 전담 창호 전문 시공팀을 배정해 요청하신 방식(문자 또는 전화)으로 안내드리겠습니다.</p>
+          <h3>무료 실측·견적 신청이 정상 접수되었습니다</h3>
+          <p>샤시마스터 1차 담당자가 아파트 도면과 선택 조건을 먼저 확인한 뒤, 선택하신 브랜드(<span id="succBrand"></span>) 전담 부산·경남 20년 경력 창호 전문 시공팀을 배정해 요청하신 방식(문자 또는 전화)으로 안내드리겠습니다.</p>
         </div>
       </div>
     </section>
@@ -683,10 +761,10 @@
               <td>동급 26mm 로이유리 적용 시 합리적인 단가</td>
             </tr>
             <tr>
-              <td><strong>32평 참고 예산</strong></td>
-              <td>약 1,250만 ~ 1,550만 원대</td>
-              <td>약 920만 ~ 1,150만 원대</td>
-              <td>약 850만 ~ 1,050만 원대</td>
+              <td><strong>32평 참고 예산 (비확장)</strong></td>
+              <td>약 1,350만 ~ 1,680만 원대</td>
+              <td>약 1,050만 ~ 1,320만 원대</td>
+              <td>약 950만 ~ 1,220만 원대</td>
             </tr>
           </tbody>
         </table>
@@ -724,10 +802,10 @@
 
   <script>
     const BASE = {
-      "24":   { label: "20평대 (24~27평)",   lx: [1080, 1380], kcc: [780, 1020] },
-      "32":   { label: "30평대 (30~34평)",   lx: [1350, 1680], kcc: [960, 1250] },
-      "42":   { label: "40평대 (40~45평)",   lx: [1720, 2180], kcc: [1250, 1620] },
-      "part": { label: "부분 교체 (거실·안방)", lx: [450, 680],   kcc: [320, 490] },
+      "24":   { label: "20평대 (24~27평)",     lx: [1080, 1380], other: [760, 1060] },
+      "32":   { label: "30평대 (30~34평)",     lx: [1350, 1680], other: [950, 1320] },
+      "42":   { label: "40평대 (40~45평)",     lx: [1720, 2180], other: [1250, 1680] },
+      "part": { label: "부분 교체 (거실·안방)", lx: [450, 680],   other: [340, 540] },
     };
 
     const fmt = (n) => n.toLocaleString("ko-KR");
@@ -735,7 +813,8 @@
     function updateCalc() {
       const sz = document.querySelector('input[name="opt_size"]:checked').value;
       const ext = document.querySelector('input[name="opt_ext"]:checked').value;
-      const br = document.querySelector('input[name="opt_brand"]:checked').value;
+      const brEl = document.querySelector('input[name="opt_brand"]:checked');
+      const br = brEl ? brEl.value : "";
       const lv = document.querySelector('input[name="opt_live"]:checked').value;
 
       const base = BASE[sz];
@@ -744,35 +823,69 @@
 
       const lxMin = Math.round((base.lx[0] * extMult + liveAdd) / 10) * 10;
       const lxMax = Math.round((base.lx[1] * extMult + liveAdd) / 10) * 10;
-      const kccMin = Math.round((base.kcc[0] * extMult + liveAdd) / 10) * 10;
-      const kccMax = Math.round((base.kcc[1] * extMult + liveAdd) / 10) * 10;
+      const otherMin = Math.round((base.other[0] * extMult + liveAdd) / 10) * 10;
+      const otherMax = Math.round((base.other[1] * extMult + liveAdd) / 10) * 10;
 
       const lxTxt = `${fmt(lxMin)} ~ ${fmt(lxMax)}만 원`;
-      const kccTxt = `${fmt(kccMin)} ~ ${fmt(kccMax)}만 원`;
+      const otherTxt = `${fmt(otherMin)} ~ ${fmt(otherMax)}만 원`;
 
       document.getElementById("priceLx").textContent = lxTxt;
-      document.getElementById("priceKcc").textContent = kccTxt;
+      document.getElementById("priceKcc").textContent = otherTxt;
+      document.getElementById("subBrLx").textContent = lxTxt;
+      document.getElementById("subBrKcc").textContent = otherTxt;
 
       const boxLx = document.getElementById("boxLx");
       const boxKcc = document.getElementById("boxKcc");
-      boxLx.classList.toggle("highlight", br === "all" || br === "lx");
+      boxLx.classList.toggle("highlight", br === "lx");
       boxKcc.classList.toggle("highlight", br === "kcc");
 
       const extLabel = ext === "yes" ? "발코니 확장 있음" : "비확장";
-      const brLabel = br === "all" ? "3사 전체 비교" : (br === "lx" ? "LX지인 프리미엄" : "KCC·영림 실속");
+      const brLabel = br === "lx" ? "LX지인 전용" : (br === "kcc" ? "KCC·현대·영림 전용" : "");
       const lvLabel = lv === "occupied" ? "짐 있는 집 (당일 시공)" : "빈집 / 이사 전";
 
       document.getElementById("summaryDesc").textContent =
-        `${base.label} ${extLabel} · 26mm 로이유리 + 철거·사다리차 넉넉한 기준 (실측 시 더 낮아질 수 있음)`;
+        `${base.label} ${extLabel} · 26mm 로이유리 + 철거·사다리차 포함 여유 기준 (행사·실측 시 조정)`;
       document.getElementById("specSummary").textContent =
-        `선택 조건: ${base.label} · ${extLabel} · ${brLabel} · ${lvLabel}`;
+        `선택 조건: ${base.label} · ${extLabel} · ${lvLabel} · ${brLabel || "브랜드 선택 필요"}`;
 
       document.getElementById("hSize").value = base.label;
       document.getElementById("hExt").value = extLabel;
       document.getElementById("hBrand").value = brLabel;
       document.getElementById("hLive").value = lvLabel;
-      document.getElementById("hEst").value = `LX ${lxTxt} / KCC·영림 ${kccTxt}`;
+      document.getElementById("hEst").value = br === "lx" ? `LX지인 ${lxTxt}` : (br === "kcc" ? `KCC·현대·영림 ${otherTxt}` : `LX ${lxTxt} / KCC·현대·영림 ${otherTxt}`);
+
+      const btn = document.getElementById("submitBtn");
+      if (!btn.disabled) {
+        if (br === "lx") {
+          btn.textContent = "LX지인 무료 실측·행사 견적 신청하기";
+        } else if (br === "kcc") {
+          btn.textContent = "KCC·현대·영림 무료 실측·행사 견적 신청하기";
+        } else {
+          btn.textContent = "위에서 브랜드를 선택하고 무료 실측 신청하기";
+        }
+      }
+      const succBrand = document.getElementById("succBrand");
+      if (succBrand) succBrand.textContent = brLabel || "선택 브랜드";
     }
+
+    function selectBrand(val) {
+      const radio = document.getElementById(val === "lx" ? "brLx" : "brKcc");
+      if (radio) {
+        radio.checked = true;
+        updateCalc();
+      }
+    }
+
+    document.getElementById("boxLx").addEventListener("click", () => selectBrand("lx"));
+    document.getElementById("boxKcc").addEventListener("click", () => selectBrand("kcc"));
+    ["boxLx", "boxKcc"].forEach((id) => {
+      document.getElementById(id).addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectBrand(id === "boxLx" ? "lx" : "kcc");
+        }
+      });
+    });
 
     document.querySelectorAll('input[type="radio"]').forEach((el) => {
       el.addEventListener("change", updateCalc);
@@ -811,6 +924,11 @@
       e.preventDefault();
       const fd = new FormData(form);
       if (fd.get("bot-field")) return;
+      if (!document.querySelector('input[name="opt_brand"]:checked')) {
+        alert("LX지인 프리미엄 또는 KCC·현대L&C·영림 중 희망 브랜드를 1가지 선택해 주세요.");
+        document.getElementById("brandSelector").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
       const apt = String(fd.get("apartment") || "").trim();
       const phone = String(fd.get("phone") || "").trim();
       if (!apt || phone.length < 7) {
@@ -850,7 +968,7 @@
         document.getElementById("successBox").style.display = "block";
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = "내 아파트 정확한 3사 비교견적 받기 (무료)";
+        updateCalc();
         alert("접수 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
       }
     });
