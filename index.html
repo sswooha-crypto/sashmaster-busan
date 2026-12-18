@@ -1160,8 +1160,6 @@
           <input type="tel" name="phone" required placeholder="연락처 (예: 010-1234-5678)" />
           <select name="contact_pref" id="contactPref" aria-label="희망 상담 방식">
             <option value="사진·줄자 치수 기반 1차 정밀 가견적 문의" selected>집 방문 없이 사진·줄자 치수로 1차 정밀 가견적 받기 (추천)</option>
-            <option value="동·호수 도면 기준 1차 가견적 및 전화 상담">줄자 없이 아파트 동·호수 도면 기준 1차 가견적 상담</option>
-            <option value="문자·톡톡으로 LX지인 자체 행사 조건 먼저 받기">문자·톡톡으로 LX지인 자체 행사 조건 먼저 받기</option>
           </select>
 
           <div class="measure-builder" id="measureBuilder">
@@ -1483,7 +1481,7 @@
         lines.push("• 창문 대략 치수:");
         items.forEach((it) => lines.push(`  - ${it}`));
       } else {
-        lines.push("• 창문 대략 치수: (사진 첨부 또는 동·호수 도면 기준 요청)");
+        lines.push("• 창문 대략 치수: (채팅으로 창문 사진·대략 치수 전달)");
       }
       if (memo) lines.push(`• 추가 메모: ${memo}`);
       lines.push("※ 교체할 창문 정면 사진을 이어서 함께 보내드립니다.");
