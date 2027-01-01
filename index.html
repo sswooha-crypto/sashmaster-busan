@@ -1142,6 +1142,18 @@
         <h2>조건을 눌러 LX지인 예상 비용을 먼저 확인하세요</h2>
 
         <div class="field-group">
+          <span class="field-label">교체·보수 방식 (1탭 선택)</span>
+          <div class="segmented cols-3">
+            <input type="radio" name="opt_mode" id="modeFull" value="full" checked />
+            <label for="modeFull">전체 교체</label>
+            <input type="radio" name="opt_mode" id="modePart" value="part" />
+            <label for="modePart">부분 교체</label>
+            <input type="radio" name="opt_mode" id="modeGlass" value="glass" />
+            <label for="modeGlass">유리·코킹 보수</label>
+          </div>
+        </div>
+
+        <div class="field-group" id="sizeGroup">
           <span class="field-label">아파트 평형 (시공 범위)</span>
           <div class="segmented">
             <input type="radio" name="opt_size" id="sz24" value="24" />
@@ -1155,7 +1167,7 @@
           </div>
         </div>
 
-        <div class="field-group">
+        <div class="field-group" id="scopeGroup">
           <span class="field-label">교체 범위</span>
           <div class="segmented">
             <input type="radio" name="opt_scope" id="scFull" value="full" checked />
@@ -1165,7 +1177,7 @@
           </div>
         </div>
 
-        <div class="field-group">
+        <div class="field-group" id="floorGroup">
           <span class="field-label">층수 구간 (사다리차·양중 확인)</span>
           <div class="segmented cols-3">
             <input type="radio" name="opt_floor" id="flLow" value="low" />
@@ -1177,7 +1189,7 @@
           </div>
         </div>
 
-        <div class="field-group">
+        <div class="field-group" id="extGroup">
           <span class="field-label">발코니 확장 여부</span>
           <div class="segmented">
             <input type="radio" name="opt_ext" id="extNo" value="no" checked />
@@ -1187,7 +1199,7 @@
           </div>
         </div>
 
-        <div class="field-group">
+        <div class="field-group" id="liveGroup">
           <span class="field-label">현재 거주 상태</span>
           <div class="segmented">
             <input type="radio" name="opt_live" id="lvOccupied" value="occupied" checked />
@@ -1450,10 +1462,11 @@
     const SASH_KAKAO_CHANNEL_URL = "https://pf.kakao.com/_pIBDX/chat";
 
     const BASE = {
-      "24":   { label: "20평대 (24~27평)",     lx: [1080, 1380] },
-      "32":   { label: "30평대 (30~34평)",     lx: [1350, 1680] },
-      "42":   { label: "40평대 (40~45평)",     lx: [1720, 2180] },
-      "part": { label: "부분 교체 (거실·안방)", lx: [450, 680] },
+      "24":    { label: "20평대 (24~27평)",     lx: [1080, 1380] },
+      "32":    { label: "30평대 (30~34평)",     lx: [1350, 1680] },
+      "42":    { label: "40평대 (40~45평)",     lx: [1720, 2180] },
+      "part":  { label: "부분 교체 (거실·안방)", lx: [450, 680] },
+      "glass": { label: "유리 교체 · 코킹 보수", lx: [40, 180] },
     };
 
     const WINDOW_TYPES = [
@@ -1468,40 +1481,91 @@
 
     const fmt = (n) => n.toLocaleString("ko-KR");
 
-    function updateCalc() {
-      const sz = document.querySelector('input[name="opt_size"]:checked').value;
+    function updateCalc(changedEl) {
+      const modeEl = document.querySelector('input[name="opt_mode"]:checked');
+      let mode = modeEl ? modeEl.value : "full";
+      let sz = document.querySelector('input[name="opt_size"]:checked').value;
+
+      if (changedEl && changedEl.name === "opt_mode") {
+        if (mode === "part") {
+          document.getElementById("szPart").checked = true;
+          sz = "part";
+        } else if (mode === "full" && sz === "part") {
+          document.getElementById("sz32").checked = true;
+          sz = "32";
+        }
+      } else if (changedEl && changedEl.name === "opt_size") {
+        if (sz === "part") {
+          document.getElementById("modePart").checked = true;
+          mode = "part";
+        } else {
+          document.getElementById("modeFull").checked = true;
+          mode = "full";
+        }
+      }
+
+      const isGlass = mode === "glass";
+      const isPart = mode === "part" || sz === "part";
+      const sizeGroup = document.getElementById("sizeGroup");
+      const scopeGroup = document.getElementById("scopeGroup");
+      const floorGroup = document.getElementById("floorGroup");
+      const extGroup = document.getElementById("extGroup");
+      const liveGroup = document.getElementById("liveGroup");
+      if (sizeGroup) sizeGroup.style.display = isGlass ? "none" : "";
+      if (scopeGroup) scopeGroup.style.display = (isGlass || isPart) ? "none" : "";
+      if (floorGroup) floorGroup.style.display = isGlass ? "none" : "";
+      if (extGroup) extGroup.style.display = isGlass ? "none" : "";
+      if (liveGroup) liveGroup.style.display = isGlass ? "none" : "";
+
       const scope = document.querySelector('input[name="opt_scope"]:checked').value;
       const floor = document.querySelector('input[name="opt_floor"]:checked').value;
       const ext = document.querySelector('input[name="opt_ext"]:checked').value;
       const lv = document.querySelector('input[name="opt_live"]:checked').value;
 
-      const base = BASE[sz];
-      const scopeMult = sz === "part" ? 1.0 : (scope === "outer" ? 0.72 : 1.0);
-      const scopeLabel = sz === "part" ? "거실·안방 부분" : (scope === "outer" ? "외부 창호만" : "내·외창 전체");
-      const floorAdd = floor === "high" ? 40 : 0;
-      const floorLabel = floor === "low" ? "저층(1~5층)" : (floor === "high" ? "고층(16층↑·양중확인)" : "중층(6~15층)");
-      const extMult = ext === "yes" ? (sz === "part" ? 1.12 : 1.15) : 1.0;
-      const liveAdd = lv === "occupied" ? 30 : 0;
+      const base = isGlass ? BASE["glass"] : BASE[sz];
+      const brLabel = "LX지인 정품 전담";
 
-      const lxMin = Math.round((base.lx[0] * scopeMult * extMult + liveAdd + floorAdd) / 10) * 10;
-      const lxMax = Math.round((base.lx[1] * scopeMult * extMult + liveAdd + floorAdd) / 10) * 10;
-      const lxTxt = `${fmt(lxMin)} ~ ${fmt(lxMax)}만 원`;
+      let lxMin, lxMax, lxTxt, summaryText, specText, hSizeVal, hExtVal, hLiveVal;
+      if (isGlass) {
+        lxMin = base.lx[0];
+        lxMax = base.lx[1];
+        lxTxt = `${fmt(lxMin)} ~ ${fmt(lxMax)}만 원`;
+        summaryText = "창틀이 멀쩡할 때 복층유리 교체 · 외부 실리콘 코킹 보수 참고 범위 (창 수량·크기별)";
+        specText = `선택 방식: 유리·코킹 보수 · 창 사진 1장으로 보수 vs 부분 교체 가능 여부 먼저 확인 · ${brLabel}`;
+        hSizeVal = "유리 교체 · 코킹 보수";
+        hExtVal = "보수 대상 확인";
+        hLiveVal = "창 수량·상태 사진 확인";
+      } else {
+        const scopeMult = sz === "part" ? 1.0 : (scope === "outer" ? 0.72 : 1.0);
+        const scopeLabel = sz === "part" ? "거실·안방 부분" : (scope === "outer" ? "외부 창호만" : "내·외창 전체");
+        const floorAdd = floor === "high" ? 40 : 0;
+        const floorLabel = floor === "low" ? "저층(1~5층)" : (floor === "high" ? "고층(16층↑·양중확인)" : "중층(6~15층)");
+        const extMult = ext === "yes" ? (sz === "part" ? 1.12 : 1.15) : 1.0;
+        const liveAdd = lv === "occupied" ? 30 : 0;
+
+        lxMin = Math.round((base.lx[0] * scopeMult * extMult + liveAdd + floorAdd) / 10) * 10;
+        lxMax = Math.round((base.lx[1] * scopeMult * extMult + liveAdd + floorAdd) / 10) * 10;
+        lxTxt = `${fmt(lxMin)} ~ ${fmt(lxMax)}만 원`;
+
+        const extLabel = ext === "yes" ? "발코니 확장 있음" : "비확장";
+        const lvLabel = lv === "occupied" ? "짐 있는 집 (당일 시공)" : "빈집 / 이사 전";
+        const modeLabel = isPart ? "부분 교체" : "전체 교체";
+
+        summaryText = `${modeLabel} · ${base.label} ${scopeLabel} · ${floorLabel} · ${extLabel} · 단열 로이유리 + 철거·양중 포함 여유 기준`;
+        specText = `선택 조건: [${modeLabel}] ${base.label} · ${scopeLabel} · ${floorLabel} · ${extLabel} · ${lvLabel} · ${brLabel}`;
+        hSizeVal = `${base.label.split(" ")[0]} · ${scopeLabel}`.slice(0, 60);
+        hExtVal = extLabel;
+        hLiveVal = `${lv === "occupied" ? "짐 있는 집" : "빈집/공실"} · ${floorLabel}`.slice(0, 60);
+      }
 
       document.getElementById("priceLx").textContent = lxTxt;
+      document.getElementById("summaryDesc").textContent = summaryText;
+      document.getElementById("specSummary").textContent = specText;
 
-      const extLabel = ext === "yes" ? "발코니 확장 있음" : "비확장";
-      const brLabel = "LX지인 정품 전담";
-      const lvLabel = lv === "occupied" ? "짐 있는 집 (당일 시공)" : "빈집 / 이사 전";
-
-      document.getElementById("summaryDesc").textContent =
-        `${base.label} ${scopeLabel} · ${floorLabel} · ${extLabel} · 단열 로이유리 + 철거·양중 포함 여유 기준`;
-      document.getElementById("specSummary").textContent =
-        `선택 조건: ${base.label} · ${scopeLabel} · ${floorLabel} · ${extLabel} · ${lvLabel} · ${brLabel}`;
-
-      document.getElementById("hSize").value = `${base.label.split(" ")[0]} · ${scopeLabel}`.slice(0, 60);
-      document.getElementById("hExt").value = extLabel;
+      document.getElementById("hSize").value = hSizeVal;
+      document.getElementById("hExt").value = hExtVal;
       document.getElementById("hBrand").value = brLabel;
-      document.getElementById("hLive").value = `${lv === "occupied" ? "짐 있는 집" : "빈집/공실"} · ${floorLabel}`.slice(0, 60);
+      document.getElementById("hLive").value = hLiveVal;
       document.getElementById("hEst").value = `LX지인 ${lxTxt}`;
 
       const succBrand = document.getElementById("succBrand");
@@ -1510,7 +1574,7 @@
     }
 
     document.querySelectorAll('input[type="radio"]').forEach((el) => {
-      el.addEventListener("change", updateCalc);
+      el.addEventListener("change", () => updateCalc(el));
     });
 
     // Interactive Window Dimension Builder & Live Quote Request Composer
@@ -1539,28 +1603,37 @@
     }
 
     function buildQuoteRequestText() {
+      const modeEl = document.querySelector('input[name="opt_mode"]:checked');
+      const mode = modeEl ? modeEl.value : "full";
       const sz = document.querySelector('input[name="opt_size"]:checked').value;
       const scope = document.querySelector('input[name="opt_scope"]:checked').value;
       const floor = document.querySelector('input[name="opt_floor"]:checked').value;
       const ext = document.querySelector('input[name="opt_ext"]:checked').value;
       const lv = document.querySelector('input[name="opt_live"]:checked').value;
 
-      const base = BASE[sz];
-      const scopeLabel = sz === "part" ? "거실·안방 부분" : (scope === "outer" ? "외부 창호만" : "내·외창 전체");
-      const floorLabel = floor === "low" ? "저층(1~5층)" : (floor === "high" ? "고층(16층↑)" : "중층(6~15층)");
-      const extLabel = ext === "yes" ? "발코니 확장 있음" : "비확장";
-      const lvLabel = lv === "occupied" ? "짐 있는 집(당일 보양시공)" : "빈집/이사 전";
       const estTxt = document.getElementById("priceLx").textContent.trim();
-
       const apt = (document.querySelector('input[name="apartment"]').value || "").trim();
       const phone = (document.querySelector('input[name="phone"]').value || "").trim();
       const memo = (document.getElementById("windowMemo").value || "").trim();
       const items = collectMeasureItems();
 
+      let modeLine;
+      if (mode === "glass") {
+        modeLine = "• 선택 방식: [유리·코킹 보수] 창틀 상태 사진으로 보수/부분 교체 여부 확인";
+      } else {
+        const base = BASE[sz];
+        const scopeLabel = sz === "part" ? "거실·안방 부분" : (scope === "outer" ? "외부 창호만" : "내·외창 전체");
+        const floorLabel = floor === "low" ? "저층(1~5층)" : (floor === "high" ? "고층(16층↑)" : "중층(6~15층)");
+        const extLabel = ext === "yes" ? "발코니 확장 있음" : "비확장";
+        const lvLabel = lv === "occupied" ? "짐 있는 집(당일 보양시공)" : "빈집/이사 전";
+        const modeLabel = (mode === "part" || sz === "part") ? "부분 교체" : "전체 교체";
+        modeLine = `• 선택 조건: [${modeLabel}] ${base.label} / ${scopeLabel} / ${floorLabel} / ${extLabel} / ${lvLabel}`;
+      }
+
       const lines = [
         "[샤시마스터 LX지인 1차 정밀 가견적 요청]",
-        `• 선택 조건: ${base.label} / ${scopeLabel} / ${floorLabel} / ${extLabel} / ${lvLabel}`,
-        `• 계산기 참고 범위: LX지인 정품 ${estTxt}`,
+        modeLine,
+        `• 계산기 참고 범위: ${mode === "glass" ? "유리·코킹 보수 " : "LX지인 정품 "}${estTxt}`,
         `• 아파트·동·호수: ${apt || "(입력 전 · 채팅으로 안내)"}`,
       ];
       if (phone) lines.push(`• 연락처: ${phone}`);
